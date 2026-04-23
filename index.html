@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>长安酒馆 · 高自由经营原型</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>长安酒馆</h2>
+        <p id="day-line"></p>
+        <p id="phase-line"></p>
+      </div>
+
+      <div class="panel">
+        <h3>经营总览</h3>
+        <ul class="stat-list" id="core-stats"></ul>
+      </div>
+
+      <div class="panel">
+        <h3>库存</h3>
+        <ul class="stat-list" id="inventory-stats"></ul>
+      </div>
+
+      <div class="panel">
+        <h3>员工</h3>
+        <ul class="staff-list" id="staff-list"></ul>
+      </div>
+
+      <div class="panel small">
+        <button id="next-day-btn" class="ghost hidden">进入下一天</button>
+      </div>
+    </aside>
+
+    <main class="main-view">
+      <section class="event-card">
+        <p class="event-tag" id="event-tag">晨间筹备</p>
+        <h1 id="event-title"></h1>
+        <p id="event-text"></p>
+        <div id="result-note" class="result-note hidden"></div>
+      </section>
+
+      <section class="options">
+        <h3>可执行选项</h3>
+        <div id="option-list" class="option-list"></div>
+      </section>
+    </main>
+
+    <aside class="logbar">
+      <div class="panel">
+        <h3>自由行动</h3>
+        <p class="hint">
+          输入任意自然语言策略，例如“去东市买酒，晚上冲高价位并让伙计休息”。
+        </p>
+        <textarea id="free-input" rows="5" placeholder="描述你想做的一件事…"></textarea>
+        <button id="free-action-btn">执行自由行动</button>
+      </div>
+
+      <div class="panel grow">
+        <h3>经营日志</h3>
+        <ul id="log-list" class="log-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="summary-dialog">
+    <h3 id="summary-title">今日结算</h3>
+    <div id="summary-content"></div>
+    <button id="summary-close-btn">继续经营</button>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
