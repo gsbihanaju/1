@@ -33,11 +33,20 @@ const state = {
 };
 
 const els = {
+  sidebarTrigger: document.querySelector("#sidebar-trigger"),
+  sidebar: document.querySelector("#tavern-sidebar"),
+  sidebarClose: document.querySelector("#sidebar-close"),
+  pageButtons: [...document.querySelectorAll(".page-btn")],
+  pageContents: [...document.querySelectorAll("[data-page-content]")],
+  pagePrev: document.querySelector("#page-prev"),
+  pageNext: document.querySelector("#page-next"),
+  pageIndicator: document.querySelector("#page-indicator"),
   dayLine: document.querySelector("#day-line"),
   phaseLine: document.querySelector("#phase-line"),
   coreStats: document.querySelector("#core-stats"),
   inventoryStats: document.querySelector("#inventory-stats"),
   staffList: document.querySelector("#staff-list"),
+  tagList: document.querySelector("#tag-list"),
   eventTag: document.querySelector("#event-tag"),
   eventTitle: document.querySelector("#event-title"),
   eventText: document.querySelector("#event-text"),
@@ -51,6 +60,42 @@ const els = {
   summaryContent: document.querySelector("#summary-content"),
   summaryCloseBtn: document.querySelector("#summary-close-btn")
 };
+
+const PAGE_ORDER = ["play", "stats", "logs"];
+let currentPageIndex = 0;
+
+function updatePageDisplay() {
+  const currentPage = PAGE_ORDER[currentPageIndex];
+  els.pageContents.forEach((node) => {
+    node.classList.toggle("hidden", node.dataset.pageContent !== currentPage);
+  });
+  els.pageButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.page === currentPage);
+  });
+  els.pageIndicator.textContent = `${currentPageIndex + 1} / ${PAGE_ORDER.length}`;
+}
+
+function setPageByName(name) {
+  const idx = PAGE_ORDER.indexOf(name);
+  if (idx === -1) return;
+  currentPageIndex = idx;
+  updatePageDisplay();
+}
+
+function flipPage(step) {
+  currentPageIndex = (currentPageIndex + step + PAGE_ORDER.length) % PAGE_ORDER.length;
+  updatePageDisplay();
+}
+
+function openSidebar() {
+  els.sidebar.classList.add("open");
+  els.sidebar.setAttribute("aria-hidden", "false");
+}
+
+function closeSidebar() {
+  els.sidebar.classList.remove("open");
+  els.sidebar.setAttribute("aria-hidden", "true");
+}
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -575,6 +620,7 @@ function renderStats() {
         `<li>${s.name} · ${s.role}<span class="staff-sub">手艺${s.skill} / 疲劳${s.fatigue} / 忠诚${s.loyalty}</span></li>`
     )
     .join("");
+  els.tagList.innerHTML = [...state.tags].map((tag) => `<li>${tag}</li>`).join("") || "<li>无</li>";
   els.logList.innerHTML = state.logs.map((x) => `<li>${x}</li>`).join("");
 }
 
@@ -709,12 +755,20 @@ function runFreeAction() {
   renderStats();
 }
 
+els.sidebarTrigger.addEventListener("click", openSidebar);
+els.sidebarClose.addEventListener("click", closeSidebar);
+els.pageButtons.forEach((btn) => {
+  btn.addEventListener("click", () => setPageByName(btn.dataset.page));
+});
+els.pagePrev.addEventListener("click", () => flipPage(-1));
+els.pageNext.addEventListener("click", () => flipPage(1));
 els.nextDayBtn.addEventListener("click", startNextDay);
 els.summaryCloseBtn.addEventListener("click", () => els.summaryDialog.close());
 els.freeActionBtn.addEventListener("click", runFreeAction);
 
 function boot() {
   addLog("你在城南巷口开起了新酒馆，目标是把它做成全城第一。");
+  updatePageDisplay();
   renderStats();
   renderEvent();
 }

@@ -3,71 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>长安酒馆 · 高自由经营原型</title>
+  <title>mufy 侧边栏 · 长安酒馆</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="panel">
+  <main class="mufy-mock">
+    <div class="mufy-card">
+      <h1>mufy 页面容器（示意）</h1>
+      <p>右侧悬浮方块用于打开“古代酒馆经营”侧边栏，适配手机与桌面。</p>
+    </div>
+  </main>
+
+  <button id="sidebar-trigger" class="sidebar-trigger" aria-label="打开酒馆经营侧边栏">
+    酒馆
+  </button>
+
+  <aside id="tavern-sidebar" class="tavern-sidebar" aria-hidden="true">
+    <div class="sidebar-head">
+      <div>
+        <p class="title-sub">古代经营 · 高自由模式</p>
         <h2>长安酒馆</h2>
+      </div>
+      <button id="sidebar-close" class="icon-btn" aria-label="关闭侧边栏">×</button>
+    </div>
+
+    <div class="page-switch">
+      <button class="page-btn active" data-page="play">经营</button>
+      <button class="page-btn" data-page="stats">状态</button>
+      <button class="page-btn" data-page="logs">日志</button>
+    </div>
+
+    <section class="sidebar-page" data-page-content="play">
+      <div class="panel compact">
         <p id="day-line"></p>
         <p id="phase-line"></p>
       </div>
 
-      <div class="panel">
-        <h3>经营总览</h3>
-        <ul class="stat-list" id="core-stats"></ul>
-      </div>
-
-      <div class="panel">
-        <h3>库存</h3>
-        <ul class="stat-list" id="inventory-stats"></ul>
-      </div>
-
-      <div class="panel">
-        <h3>员工</h3>
-        <ul class="staff-list" id="staff-list"></ul>
-      </div>
-
-      <div class="panel small">
-        <button id="next-day-btn" class="ghost hidden">进入下一天</button>
-      </div>
-    </aside>
-
-    <main class="main-view">
-      <section class="event-card">
-        <p class="event-tag" id="event-tag">晨间筹备</p>
-        <h1 id="event-title"></h1>
+      <div class="panel event-card">
+        <p class="event-tag" id="event-tag"></p>
+        <h3 id="event-title"></h3>
         <p id="event-text"></p>
         <div id="result-note" class="result-note hidden"></div>
-      </section>
+      </div>
 
-      <section class="options">
-        <h3>可执行选项</h3>
-        <div id="option-list" class="option-list"></div>
-      </section>
-    </main>
-
-    <aside class="logbar">
       <div class="panel">
-        <h3>自由行动</h3>
-        <p class="hint">
-          输入任意自然语言策略，例如“去东市买酒，晚上冲高价位并让伙计休息”。
-        </p>
-        <textarea id="free-input" rows="5" placeholder="描述你想做的一件事…"></textarea>
+        <p class="section-title">可执行选项</p>
+        <div id="option-list" class="option-list"></div>
+      </div>
+
+      <div class="panel">
+        <p class="section-title">自由行动</p>
+        <p class="hint">输入一段自然语言策略，系统会解析并随机扩展后果。</p>
+        <textarea id="free-input" rows="4" placeholder="例如：去东市买酒，晚市涨价并让伙计轮休"></textarea>
         <button id="free-action-btn">执行自由行动</button>
       </div>
 
-      <div class="panel grow">
-        <h3>经营日志</h3>
+      <div class="panel compact">
+        <button id="next-day-btn" class="ghost hidden">进入下一天</button>
+      </div>
+    </section>
+
+    <section class="sidebar-page hidden" data-page-content="stats">
+      <div class="panel">
+        <p class="section-title">经营总览</p>
+        <ul class="stat-list" id="core-stats"></ul>
+      </div>
+      <div class="panel">
+        <p class="section-title">库存</p>
+        <ul class="stat-list" id="inventory-stats"></ul>
+      </div>
+      <div class="panel">
+        <p class="section-title">员工</p>
+        <ul class="staff-list" id="staff-list"></ul>
+      </div>
+      <div class="panel">
+        <p class="section-title">经营标签</p>
+        <ul class="tag-list" id="tag-list"></ul>
+      </div>
+    </section>
+
+    <section class="sidebar-page hidden" data-page-content="logs">
+      <div class="panel">
+        <p class="section-title">经营日志</p>
         <ul id="log-list" class="log-list"></ul>
       </div>
-    </aside>
-  </div>
+    </section>
+
+    <div class="page-controls">
+      <button id="page-prev" class="ghost small-btn">上一页</button>
+      <p id="page-indicator">1 / 3</p>
+      <button id="page-next" class="ghost small-btn">下一页</button>
+    </div>
+  </aside>
 
   <dialog id="summary-dialog">
-    <h3 id="summary-title">今日结算</h3>
+    <h3>今日结算</h3>
     <div id="summary-content"></div>
     <button id="summary-close-btn">继续经营</button>
   </dialog>
